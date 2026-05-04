@@ -15,12 +15,19 @@ Open **http://localhost:5173/** (root path).
 
 ## GitHub + Vercel
 
-1. Push this repo to GitHub (if not already):
+1. Push this repo to GitHub from **inside the project folder** (not `~`):
 
    ```bash
-   git remote add origin git@github.com:YOUR_USER/YOUR_REPO.git
+   cd "/Users/Kashish/.cursor/SV Prototype/shein-verse-prototype"
+   git remote add origin git@github.com:KazuJN/prototype-sv.git
    git push -u origin main
    ```
+
+   If you see **“not a git repository”**, you are in the wrong directory — always run `cd` first.
+
+   If **“remote origin already exists”**: `git remote set-url origin git@github.com:KazuJN/prototype-sv.git` then push again.
+
+   If push is **rejected** (GitHub already has commits): `git pull origin main --rebase` then `git push -u origin main`.
 
 2. [Vercel](https://vercel.com) → **Add New Project** → import the repo.  
    **Framework:** Vite · **Build:** `npm run build` · **Output:** `dist` (defaults).
