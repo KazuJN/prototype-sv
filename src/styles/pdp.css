@@ -1,0 +1,162 @@
+/* Bottom sheet + close chip aligned to top-right of sheet (not screen) */
+
+.pdp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--sv-overlay-scrim);
+}
+
+/* Fixed to bottom; column-reverse: sheet at bottom, toolbar just above sheet */
+.pdp-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  max-height: min(95dvh, 100vh);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.pdp-dock .pdp-sheet,
+.pdp-dock .pdp-dock__toolbar {
+  pointer-events: auto;
+}
+
+.pdp-dock__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--sv-space-gutter) 6px;
+  flex: 0 0 auto;
+}
+
+.pdp-close {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--sv-color-text);
+  background: var(--sv-color-bg);
+  color: var(--sv-color-text);
+  font-family: var(--sv-font-sans);
+  font-size: var(--sv-font-size-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pdp-close:hover {
+  background: var(--sv-color-surface-elevated);
+}
+
+.pdp-close:focus-visible {
+  outline: none;
+  box-shadow: var(--sv-focus-ring);
+}
+
+.pdp-sheet {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(78vh, 85dvh);
+  overflow: auto;
+  padding: var(--sv-space-gutter);
+  padding-bottom: calc(var(--sv-space-gutter) + var(--sv-safe-bottom));
+  background: var(--sv-color-bg);
+  border-top: 1px solid var(--sv-color-border);
+  border-radius: var(--sv-radius);
+  box-shadow: none;
+}
+
+.pdp-sheet__hero {
+  width: 100%;
+  height: clamp(140px, 28vh, 440px);
+  object-fit: cover;
+  border-radius: var(--sv-radius);
+  display: block;
+  margin-bottom: 10px;
+  background: var(--sv-color-surface-elevated);
+}
+
+@media (max-height: 720px) {
+  .pdp-sheet__hero {
+    height: clamp(120px, 24vh, 320px);
+  }
+}
+
+@media (max-height: 620px) {
+  .pdp-sheet__hero {
+    height: clamp(100px, 20vh, 260px);
+  }
+
+  .pdp-sheet {
+    max-height: min(82vh, 88dvh);
+  }
+}
+
+.pdp-sheet__title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: var(--sv-line-height-tight);
+}
+
+.pdp-sheet__detail {
+  margin: 6px 0;
+  font-size: var(--sv-font-size-body);
+  line-height: var(--sv-line-height-body);
+}
+
+.pdp-sheet__detail strong {
+  font-weight: 600;
+}
+
+.pdp-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pdp-sheet__actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdp-sheet__heading {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.pdp-sheet .pdp-collection-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.pdp-sheet .pdp-collection-list li + li {
+  margin-top: 8px;
+}
+
+.pdp-sheet .pdp-collection-list .btn {
+  width: 100%;
+}
+
+.pdp-sheet label.pdp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--sv-font-size-small);
+  font-weight: 500;
+}
+
+.pdp-sheet label.pdp-field .input {
+  margin-top: 2px;
+}

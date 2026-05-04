@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/sheinverse/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/sheinverse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sheinverse/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sheinverse/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

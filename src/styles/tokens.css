@@ -1,0 +1,38 @@
+/**
+ * Flat UI tokens — no radii, no card chrome; primary actions are black.
+ */
+
+:root {
+  --sv-color-bg: #ffffff;
+  --sv-color-text: #000000;
+  --sv-color-muted: #5c5c5c;
+  --sv-color-border: #ebebeb;
+  --sv-color-border-strong: #dcdcdc;
+  /* Primary UI actions (no red) */
+  --sv-color-button: #000000;
+  --sv-color-button-pressed: #333333;
+  --sv-color-on-button: #ffffff;
+  --sv-color-surface-elevated: #fafafa;
+  --sv-overlay-scrim: rgba(0, 0, 0, 0.45);
+
+  --sv-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --sv-font-size-body: 15px;
+  --sv-font-size-small: 13px;
+  --sv-font-size-caption: 12px;
+  --sv-line-height-body: 1.45;
+  --sv-line-height-tight: 1.25;
+
+  /* Shell padding (horizontal + general inset) */
+  --sv-space-gutter: 4px;
+  /* Space below header search before main content */
+  --sv-space-below-search: 14px;
+  --sv-space-section: 20px;
+  --sv-canvas-max: 360px;
+  --sv-nav-height: 48px;
+  --sv-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --sv-radius: 0;
+
+  --sv-focus-ring: 0 0 0 2px var(--sv-color-bg), 0 0 0 3px var(--sv-color-text);
+}
