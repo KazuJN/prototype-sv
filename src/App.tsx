@@ -7,9 +7,7 @@ import { ProfilePage } from './pages/ProfilePage'
 
 export default function App() {
   return (
-    <BrowserRouter
-      basename={import.meta.env.BASE.replace(/\/$/, '') || '/'}
-    >
+    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
